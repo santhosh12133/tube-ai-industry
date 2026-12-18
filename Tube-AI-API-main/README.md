@@ -21,7 +21,7 @@ This is not just `transcript -> embeddings -> LLM`. The system adds production-m
 - Liveness and readiness endpoints
 - Basic latency/error metrics
 - SQLite application metadata + Chroma vector storage
-- Automated tests and GitHub Actions CI
+- Automated tests for ingestion, retrieval and API responses
 - Docker-ready deployment
 - Local Ollama/Llama inference
 
@@ -167,4 +167,4 @@ For a larger deployment, move SQLite to PostgreSQL, replace in-process `Backgrou
 
 ## Backward compatibility
 
-The original `/yourube_url` and `/query` endpoints remain available. New development should use the `/api/v1/*` endpoints.
+Use `/youtube_url` for synchronous ingestion. The original `/yourube_url` spelling and `/query` remain available for existing clients. New development should use the `/api/v1/*` endpoints.

@@ -185,7 +185,8 @@ def video_status(video_id: str):
     return video
 
 
-@app.post("/yourube_url", tags=["legacy"], dependencies=[Depends(require_api_key)])
+@app.post("/youtube_url", tags=["legacy"], dependencies=[Depends(require_api_key)])
+@app.post("/yourube_url", include_in_schema=False, dependencies=[Depends(require_api_key)])
 def text_extractor(data: UserURL):
     try:
         video_id = extract_video_id(data.url)
